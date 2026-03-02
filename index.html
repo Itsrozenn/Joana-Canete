@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Joana Cañete - Computer Science student at University of the Visayas specializing in web development, machine learning, and software engineering."/>
+  <meta name="keywords" content="Computer Science, Web Development, Machine Learning, Python, JavaScript, Portfolio"/>
+  <meta name="author" content="Joana Cañete"/>
+  <meta property="og:title" content="Joana Cañete - Computer Science Portfolio"/>
+  <meta property="og:description" content="Explore my projects and skills in software development, web technologies, and machine learning."/>
+  <meta property="og:type" content="website"/>
+  <title>Joana Cañete — Computer Science Portfolio | University of the Visayas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&family=Syne:wght@400;700;800&family=Space+Grotesk:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+  <style>
+    /* ═══════════════════ CERT ITEMS — CLICKABLE ═══════════════════ */
+    .cert-item {
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .cert-item:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+    }
+
+    .cert-view-hint {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(0, 0, 0, 0.72);
+      color: #fff;
+      font-size: 0.72rem;
+      font-family: 'Space Mono', monospace;
+      text-align: center;
+      padding: 6px 8px;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      letter-spacing: 0.04em;
+    }
+
+    .cert-item:hover .cert-view-hint {
+      opacity: 1;
+    }
+
+    /* ═══════════════════ CERT LIGHTBOX ═══════════════════ */
+    .cert-lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      animation: certFadeIn 0.25s ease;
+    }
+
+    .cert-lightbox.active {
+      display: flex;
+    }
+
+    @keyframes certFadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    .cert-lightbox-inner {
+      position: relative;
+      max-width: 880px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      animation: certSlideUp 0.3s cubic-bezier(.22,.88,.36,1);
+    }
+
+    @keyframes certSlideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to   { transform: translateY(0);    opacity: 1; }
+    }
+
+    .cert-lightbox-inner img {
+      width: 100%;
+      max-height: 78vh;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.6);
+      border: 2px solid rgba(255,255,255,0.1);
+    }
+
+    .cert-lightbox-label {
+      color: #fff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-align: center;
+      opacity: 0.85;
+    }
+
+    .cert-lightbox-close {
+      position: absolute;
+      top: -44px;
+      right: 0;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      font-size: 1.1rem;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+      line-height: 1;
+    }
+
+    .cert-lightbox-close:hover {
+      background: rgba(255,255,255,0.25);
+    }
+  </style>
+</head>
+<body>
+
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="curRing"></div>
+
+<!-- ═══════════════════════════════════════════ HEADER NAV ══════════════════ -->
+<header class="header-nav" id="header">
+  <div class="nav-container">
+    <a href="#hero" class="nav-logo">J<span>C</span></a>
+    <nav class="nav-menu">
+      <a href="#hero" class="nav-link active">Home</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#education" class="nav-link">Education</a>
+      <a href="#achievements" class="nav-link">Achievements</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════ HERO ══════════════════════ -->
+<section class="hero anim" id="hero">
+  <div class="hero-grain"></div>
+
+  <!-- top strip -->
+  <div class="hero-topstrip">
+    <div class="hero-topstrip-logo">J<span>C</span></div>
+    <div class="hero-topstrip-right">
+      <span>UV Toledo Campus</span>
+      <span>BSCS · 3rd Year</span>
+      <span>Expected 2027</span>
+    </div>
+  </div>
+
+  <!-- body: left + center + right -->
+  <div class="hero-body">
+    <!-- LEFT -->
+    <div class="hero-left">
+      <div>
+        <div class="hero-year-tag">2026</div>
+        <div class="hero-title large">
+          <span class="t-port">JOANA </span>
+          <span class="t-folio">CA<span class="hl">Ñ</span>ETE</span>
+        </div>
+        <div class="hero-chips">
+          <span class="hero-chip active">Computer Science Student</span>
+          <span class="hero-chip">Web Developer ✦</span>
+        </div>
+      </div>
+      <div class="hero-info-bar">
+        <div>
+          <div class="hib-role">Aspiring Software Engineer <span class="star-yellow">✦</span></div>
+        </div>
+        <div class="hib-scroll">
+          Scroll
+          <div class="scroll-arrow">↓</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CENTER -->
+    <div class="hero-center">
+      <div class="hero-tagline">
+        <div class="tagline-quote">"</div>
+        <p>Building innovative solutions through code, one project at a time.</p>
+      </div>
+      <div class="hero-highlights">
+        <div class="highlight-item">
+          <div class="highlight-icon">💻</div>
+          <div class="highlight-text">Full-Stack Development</div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-icon">🤖</div>
+          <div class="highlight-text">Machine Learning</div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-icon">🎨</div>
+          <div class="highlight-text">UI/UX Design</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="hero-right">
+      <div class="hero-photo-block">
+        <div class="hero-badge">Available</div>
+        <div class="hero-float-star">✦</div>
+        <div class="hero-photo-inner">
+          <img src="jc.jpg" alt="Joana Cañete" width="350">
+        </div>
+        <div class="hero-photo-caption">Joana Cañete · UV Toledo</div>
+      </div>
+      <div class="hero-stats-strip">
+        <div class="hstat">
+          <div class="hstat-num">3rd</div>
+          <div class="hstat-label">Year</div>
+        </div>
+        <div class="hstat">
+          <div class="hstat-num">5+</div>
+          <div class="hstat-label">Certifications</div>
+        </div>
+        <div class="hstat">
+          <div class="hstat-num">6+</div>
+          <div class="hstat-label">Projects</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ticker -->
+  <div class="hero-ticker">
+    <div class="ticker-track">
+      <span class="ticker-item">Web Development <span class="ticker-dot"></span></span>
+      <span class="ticker-item">Machine Learning <span class="ticker-dot"></span></span>
+      <span class="ticker-item">Software Engineering <span class="ticker-dot"></span></span>
+      <span class="ticker-item">Data Analysis <span class="ticker-dot"></span></span>
+      <span class="ticker-item">Web Development <span class="ticker-dot"></span></span>
+      <span class="ticker-item">Machine Learning <span class="ticker-dot"></span></span>
+      <span class="ticker-item">Software Engineering <span class="ticker-dot"></span></span>
+      <span class="ticker-item">Data Analysis <span class="ticker-dot"></span></span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ ABOUT ═════════════════════ -->
+<section class="about-section reveal" id="about">
+  <!-- LEFT: polaroid -->
+  <div class="about-left">
+    <div class="about-label">About Me</div>
+    <div class="deco-icon di1">🔥</div>
+    <div class="deco-icon di2">👑</div>
+    <div class="polaroid">
+      <div class="polaroid-photo">
+        <img src="jcc.jpg" alt="Joana Cañete" width="300">
+      </div>
+      <div class="polaroid-caption">
+        <span class="polaroid-age">3rd Year</span>
+        <span class="polaroid-role">CS Student</span>
+      </div>
+    </div>
+    <div class="deco-ring"></div>
+    <div class="deco-ring2"></div>
+  </div>
+  <!-- RIGHT: bio -->
+  <div class="about-right">
+    <div class="hi-text">Hello!</div>
+    <div class="about-body">
+      I'm <em>Joana Cañete</em>, a dedicated Computer Science student at the University of the Visayas, Toledo Campus. Currently in my 3rd year, I'm passionate about leveraging technology to create innovative solutions.
+    </div>
+    <div class="about-cursive">Passion & Purpose</div>
+    <div class="about-body">
+      My journey in technology began at a young age, and since then, I've developed a strong foundation in <em>web development</em>, <em>machine learning</em>, and <em>software engineering</em>. I thrive on continuous learning and staying current with emerging technologies.
+    </div>
+    <div class="about-cursive">Looking Forward</div>
+    <div class="about-body no-margin">
+      I'm actively seeking opportunities to apply my skills in real-world projects and contribute to meaningful technological innovations. Let's connect and collaborate!
+    </div>
+    <div class="contact-pills">
+      <span class="pill">joana.canete@uv.edu.ph</span>
+      <span class="pill-plus">+</span>
+      <span class="pill">LinkedIn: joana-canete</span>
+      <span class="pill-plus">+</span>
+      <span class="pill">github.com/joana-canete</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ EDU + EXP ════════════════ -->
+<section class="edu-exp-section" id="education">
+  <!-- EDU (yellow) -->
+  <div>
+    <div class="edu-card reveal">
+      <div class="edu-card-title">EDUCATION</div>
+      <div class="edu-row">
+        <div>
+          <div class="edu-school">University of the Visayas</div>
+          <div class="edu-major">BS Computer Science · Toledo Campus</div>
+        </div>
+        <div class="edu-year">Present</div>
+      </div>
+      <div class="edu-row">
+        <div>
+          <div class="edu-school">High School</div>
+          <div class="edu-major">Magdugo National High School</div>
+        </div>
+        <div class="edu-year">2022 – 2023</div>
+      </div>
+      <div class="edu-row no-border">
+        <div>
+          <div class="edu-school">Elementary</div>
+          <div class="edu-major">Magdugo Elementary School</div>
+        </div>
+        <div class="edu-year">2016 – 2017</div>
+      </div>
+      <div class="barcode-deco"></div>
+    </div>
+
+    <div class="skill-block reveal rd1">
+      <div class="block-title">Skills</div>
+      <div class="skill-icons-grid">
+        <span class="skill-badge skill-badge--big"><span class="sb-icon">⌨</span> Programming</span>
+        <span class="skill-badge skill-badge--big"><span class="sb-icon">🌐</span> Web Dev</span>
+        <span class="skill-badge"><span class="sb-icon">🗄</span> Databases</span>
+        <span class="skill-badge"><span class="sb-icon">🤖</span> ML / AI</span>
+        <span class="skill-badge"><span class="sb-icon">🔧</span> Git & DevOps</span>
+        <span class="skill-badge"><span class="sb-icon">📊</span> Algorithms</span>
+      </div>
+      <div class="block-title">My Tools</div>
+      <div class="tools-row">
+        <div class="tool-icon" title="Java">☕</div>
+        <div class="tool-icon" title="React">⚛</div>
+        <div class="tool-icon" title="Node.js">🟢</div>
+        <div class="tool-icon" title="MySQL">🗄</div>
+        <div class="tool-icon" title="VS Code">💙</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXP (grey) -->
+  <div class="exp-card reveal rd2">
+    <div class="exp-bat">🦇</div>
+    <div class="exp-card-title">CERTIFICATIONS</div>
+    <div class="exp-card-sub">Professional Development</div>
+    <section class="edu-section">
+      <div class="cert-grid-elegant">
+
+        <div class="cert-item" onclick="openCert('legacy.png','Legacy Responsive Web Design')">
+          <img src="legacy.png" alt="Legacy Responsive Web Design">
+          <div class="cert-name">Legacy Responsive Web Design</div>
+          <div class="cert-view-hint">🔍 Click to view</div>
+        </div>
+
+        <div class="cert-item" onclick="openCert('front end.png','Front-End Development Libraries')">
+          <img src="front end.png" alt="Front-End Development Libraries">
+          <div class="cert-name">Front-End Development Libraries</div>
+          <div class="cert-view-hint">🔍 Click to view</div>
+        </div>
+
+        <div class="cert-item" onclick="openCert('data vis.png','Data Visualization')">
+          <img src="data vis.png" alt="Data Visualization">
+          <div class="cert-name">Data Visualization</div>
+          <div class="cert-view-hint">🔍 Click to view</div>
+        </div>
+
+        <div class="cert-item" onclick="openCert('data analysis.png','Data Analysis with Python')">
+          <img src="data analysis.png" alt="Data Analysis with Python">
+          <div class="cert-name">Data Analysis with Python</div>
+          <div class="cert-view-hint">🔍 Click to view</div>
+        </div>
+
+        <div class="cert-item" onclick="openCert('machine.png','Machine Learning with Python')">
+          <img src="machine.png" alt="Machine Learning with Python">
+          <div class="cert-name">Machine Learning with Python</div>
+          <div class="cert-view-hint">🔍 Click to view</div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ CERT LIGHTBOX ═════════════════════ -->
+<div id="certLightbox" class="cert-lightbox" onclick="closeCert(event)">
+  <div class="cert-lightbox-inner">
+    <button class="cert-lightbox-close" onclick="closeCert()">✕</button>
+    <div class="cert-lightbox-label" id="certLightboxLabel"></div>
+    <img id="certLightboxImg" src="" alt="Certificate">
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ ACHIEVEMENTS ══════════════════ -->
+<section class="achievements-section" id="achievements">
+  <div class="achievements-header">
+    <div class="achievements-label">Gallery</div>
+  </div>
+
+  <div class="achievements-gallery">
+
+    <div class="ach-card" data-achievement="deans-list" 
+         data-photos="choir.jpg"
+         data-description="Active member of the UV Toledo Campus Choir, participating in various performances and musical events representing the university.">
+      <div class="ach-card-icon">🎶</div>
+      <div class="ach-card-title">University of the Visayas - Toledo Campus Choir</div>
+    </div>
+
+    <div class="ach-card" data-achievement="hackathon" 
+         data-photos="ncii.jpg"
+         data-description="Successfully completed the National Certificate II in Computer Systems Servicing, demonstrating proficiency in computer hardware and software troubleshooting.">
+      <div class="ach-card-icon">🔧</div>
+      <div class="ach-card-title">NCII - Computer Systems Servicing</div>
+    </div>
+
+    <div class="ach-card" data-achievement="certification" 
+         data-photos="ecommerce.jpg"
+         data-description="Developed a comprehensive e-commerce platform for sports car enthusiasts featuring advanced search, catalog management, and secure checkout.">
+      <div class="ach-card-icon">🛒</div>
+      <div class="ach-card-title">E-commerce ( Sports Car)</div>
+    </div>
+
+    <div class="ach-card" data-achievement="club" 
+         data-photos="capstone.jpg"
+         data-description="Created an AI-powered interview practice application that helps students prepare for job interviews with real-time feedback and analytics.">
+      <div class="ach-card-icon">🤖</div>
+      <div class="ach-card-title">Capstone Project - MockMate: Your Interview Practice Buddy</div>
+    </div>
+
+    <div class="ach-card" data-achievement="research" 
+         data-photos="carmen.jpg"
+         data-description="Participated in an educational industrial tour at Carmen Copper Corporation, learning about mining operations and technology integration.">
+      <div class="ach-card-icon">⛏️</div>
+      <div class="ach-card-title">Carmen Copper Corporation - Mining Tour</div>
+    </div>
+
+    <div class="ach-card" data-achievement="workshops" 
+         data-photos="robot.png"
+         data-description="Built and programmed an Arduino-based sumo robot for competition, implementing autonomous navigation and opponent detection algorithms.">
+      <div class="ach-card-icon">🤖</div>
+      <div class="ach-card-title">Arduino Sumo Robotics</div>
+    </div>
+
+    <div class="ach-card" data-achievement="rubiks" 
+         data-photos="Rubiks.jpg"
+         data-description="3D modeling project creating a photorealistic and animated Rubik's Cube using Blender, showcasing skills in 3D design and animation.">
+      <div class="ach-card-icon">🧊</div>
+      <div class="ach-card-title">Rubik's Cube in Blender</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Achievement Modal -->
+<div id="achievementModal" class="modal">
+  <div class="modal-content">
+    <span class="modal-close">&times;</span>
+    <div class="modal-body">
+      <h2 id="modalTitle">Achievement Title</h2>
+      <div id="modalGallery" class="modal-gallery"></div>
+      <p id="modalDesc">Achievement description goes here.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ FOOTER ════════════════════ -->
+<section class="footer-section reveal" id="contact">
+  <div class="footer-deco-star">✦</div>
+  <div class="footer-big">LET'S<br><span>WORK</span><br>TOGETHER</div>
+  <div class="footer-grid">
+    <div class="footer-links">
+      <a href="mailto:joana.canete@uv.edu.ph" class="footer-link">
+        <div class="fl-icon">✉</div>
+        joana.canete@uv.edu.ph
+      </a>
+      <a href="https://github.com/joana-canete" target="_blank" rel="noopener noreferrer" class="footer-link">
+        <div class="fl-icon">⌘</div>
+        github.com/joana-canete
+      </a>
+      <a href="https://linkedin.com/in/joana-canete" target="_blank" rel="noopener noreferrer" class="footer-link">
+        <div class="fl-icon">🔗</div>
+        linkedin.com/in/joana-canete
+      </a>
+      <a href="https://instagram.com/joana.canete" target="_blank" rel="noopener noreferrer" class="footer-link">
+        <div class="fl-icon">📷</div>
+        @joana.canete
+      </a>
+    </div>
+    <div class="footer-cta">
+      <div class="cta-label">University of the Visayas · Toledo Campus · BSCS · Expected 2027</div>
+      <a href="mailto:joana.canete@uv.edu.ph" class="cta-btn">Get in touch →</a>
+    </div>
+  </div>
+  <div class="footer-yr">© 2026 Joana Cañete · All rights reserved · UV Toledo Campus</div>
+</section>
+
+<script src="script.js"></script>
+<script>
+  /* ── Cert Lightbox ── */
+  function openCert(src, label) {
+    document.getElementById('certLightboxImg').src = src;
+    document.getElementById('certLightboxLabel').textContent = label;
+    document.getElementById('certLightbox').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeCert(e) {
+    if (!e || e.target === document.getElementById('certLightbox') || e.currentTarget.classList.contains('cert-lightbox-close')) {
+      document.getElementById('certLightbox').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeCert();
+  });
+</script>
+</body>
+</html>
